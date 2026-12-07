@@ -1,0 +1,90 @@
+/* ============================================
+   UTILITIES — Helpers
+   ============================================ */
+@layer utilities {
+  /* Typography helpers */
+  .text-display { font-family: var(--font-display); }
+  .text-body { font-family: var(--font-body); }
+  .text-mono { font-family: var(--font-mono); }
+  .text-primary { color: var(--color-text-primary); }
+  .text-secondary { color: var(--color-text-secondary); }
+  .text-muted { color: var(--color-text-muted); }
+  .text-accent { color: var(--color-accent-gold); }
+  .text-italic { font-style: italic; }
+  .font-medium { font-weight: 500; }
+  .font-normal { font-weight: 400; }
+
+  /* Background helpers */
+  .bg-surface { background: var(--color-bg-surface); }
+  .bg-base { background: var(--color-bg-base); }
+  .bg-surface-hover { background: var(--color-bg-surface-hover); }
+
+  /* Border helpers */
+  .border-subtle { border-color: var(--color-border); }
+  .border-accent { border-color: var(--color-accent-gold); }
+
+  /* Radius helpers */
+  .rounded-full { border-radius: var(--radius-full); }
+  .rounded-lg { border-radius: var(--radius-lg); }
+  .rounded-md { border-radius: var(--radius-md); }
+  .rounded-sm { border-radius: var(--radius-sm); }
+
+  /* Overflow */
+  .overflow-hidden { overflow: hidden; }
+
+  /* Position */
+  .relative { position: relative; }
+  .absolute { position: absolute; }
+  .fixed { position: fixed; }
+  .inset-0 { inset: 0; }
+  .z-below { z-index: var(--z-below); }
+  .z-base { z-index: var(--z-base); }
+
+  /* Pointer events */
+  .pointer-events-none { pointer-events: none; }
+
+  /* Transition */
+  .transition-premium { transition: all var(--duration-base) var(--ease-premium); }
+  .transition-fast { transition: all var(--duration-fast) var(--ease-premium); }
+
+  /* Reveal utilities (JS-controlled) */
+  .reveal { opacity: 0; }
+  .reveal--visible { opacity: 1; }
+  .image-reveal { overflow: hidden; }
+  .image-reveal > * { transform: scale(1.05); }
+  .image-reveal--visible > * { transform: scale(1); }
+
+  /* Hidden utility */
+  .hidden { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+}
+
+/* ============================================
+   GRAIN OVERLAY — Static SVG feTurbulence (zero continuous animation repaint)
+   ============================================ */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend-mode);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: var(--grain-size) var(--grain-size);
+}
+@media (prefers-reduced-motion: reduce) {
+  .grain { opacity: calc(var(--grain-opacity) * 0.5); }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+  .nav, .hero__actions, .filter, .work-card__overlay, .contact__links, .footer__back, .scroll-indicator, .grain, .modal, .toast { display: none !important; }
+  .hero { min-height: auto; padding-top: 0; page-break-after: always; }
+  .section { page-break-inside: avoid; }
+  body { background: white !important; color: black !important; }
+  .work-card { border: 1px solid #ccc !important; box-shadow: none !important; break-inside: avoid; }
+  a { text-decoration: underline; color: #000 !important; }
+  .hero__avatar-ring, .hero__avatar-ring--inner { display: none; }
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Naufal Abdillah Rafa — Full-Stack Web Developer & UI/UX Designer. Membangun sistem web modular, bersih, dan fungsional.">
+  <title>Naufal Abdillah Rafa — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <!-- CSS Layers: reset → tokens → layout → components → utilities -->
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/utilities.css">
+  <!-- External libs (CDN, deferred to avoid render blocking) -->
+  <script defer src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+<body class="text-body bg-base text-primary">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Navigasi utama">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__brand" aria-label="Naufal Abdillah Rafa - Beranda">Naufal Abdillah Rafa</a>
+      <ul class="nav__list" role="menubar">
+        <li role="none"><a href="#works" class="nav__link" role="menuitem">Karya Terpilih</a></li>
+        <li role="none"><a href="#about" class="nav__link" role="menuitem">Tentang</a></li>
+        <li role="none"><a href="#contact" class="nav__link" role="menuitem">Kontak</a></li>
+      </ul>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-mobile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="nav__mobile" id="nav-mobile" role="navigation" aria-label="Menu mobile">
+      <a href="#works" class="nav__mobile-link">Karya Terpilih</a>
+      <a href="#about" class="nav__mobile-link">Tentang</a>
+      <a href="#contact" class="nav__mobile-link">Kontak</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero" role="banner">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__content">
+      <div class="hero__grid">
+        <div class="hero__copy reveal">
+          <p class="hero__badge">Full-Stack Developer &amp; UI/UX Designer</p>
+          <h1 class="hero__title text-display">
+            Merancang sistem web yang <em class="text-italic">tenang</em>, modular, dan presisi.
+          </h1>
+          <p class="hero__subtitle">
+            Full-Stack Web Developer (Laravel, PHP MVC kustom) &amp; UI/UX Designer (Figma, Design System). Fokus pada arsitektur kode bersih, alur pengguna intuitif, dan detail visual yang jujur.
+          </p>
+          <div class="hero__actions">
+            <div class="status">
+              <span class="status__dot" aria-hidden="true"></span>
+              <span class="status__text">Open to collaborations</span>
+            </div>
+            <a href="#contact" class="btn btn--primary">Mulai Proyek</a>
+          </div>
+          <p class="hero__location">Surabaya, Indonesia</p>
+        </div>
+        <div class="hero__media reveal">
+          <div class="hero__avatar image-reveal" aria-label="Foto Naufal Abdillah Rafa">
+            <img src="../foto.jpeg" alt="Naufal Abdillah Rafa" width="300" height="300" loading="eager" fetchpriority="high" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="hero__avatar-placeholder" style="display: none;">Your photo here</div>
+            <div class="hero__avatar-vignette" aria-hidden="true"></div>
+            <div class="hero__avatar-ring" aria-hidden="true"></div>
+            <div class="hero__avatar-ring hero__avatar-ring--inner" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-indicator__label">Scroll</span>
+        <svg class="scroll-indicator__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Selected Works -->
+    <section id="works" class="works section" aria-labelledby="works-title">
+      <div class="container">
+        <header class="works__header reveal">
+          <p class="works__label">Karya Terpilih</p>
+          <h2 id="works-title" class="works__title text-display">Proyek nyata, solusi nyata</h2>
+        </header>
+
+        <div class="filter" role="tablist" aria-label="Filter kategori proyek">
+          <button class="filter__btn filter__btn--active" role="tab" aria-selected="true" aria-controls="panel-all" data-filter="all">Semua</button>
+          <button class="filter__btn" role="tab" aria-selected="false" aria-controls="panel-web" data-filter="web">Web</button>
+          <button class="filter__btn" role="tab" aria-selected="false" aria-controls="panel-uiux" data-filter="uiux">UI/UX</button>
+          <button class="filter__btn" role="tab" aria-selected="false" aria-controls="panel-photo" data-filter="photography">Photography</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 card-grid" role="tabpanel" id="panel-all" aria-label="Semua proyek">
+          <!-- Web 1: IT Inventory Management System -->
+          <article class="work-card reveal" data-category="web" data-case-key="inventory" tabindex="0">
+            <div class="work-card__image gradient--web-1">
+              <div class="work-card__overlay">
+                <a href="https://github.com/xein-al/inventaris_app" target="_blank" rel="noopener noreferrer" class="work-card__link">
+                  Lihat Kode
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+            <div class="work-card__content">
+              <span class="work-card__category">Web Development</span>
+              <h3 class="work-card__title text-display">IT Inventory Management System</h3>
+              <p class="work-card__desc">Aplikasi web manajemen inventaris berbasis arsitektur PHP 7.4 MVC kustom dan MySQL dengan fitur form CRUD modal serta impor-ekspor CSV.</p>
+              <div class="work-card__meta">
+                <span class="work-card__tech">PHP · MySQL · MVC Kustom</span>
+                <time class="work-card__year" datetime="2024">2024</time>
+              </div>
+            </div>
+          </article>
+
+          <!-- Web 2: Sistem Manajemen Magang PKL -->
+          <article class="work-card reveal" data-category="web" data-case-key="magang" tabindex="0">
+            <div class="work-card__image gradient--web-2">
+              <div class="work-card__overlay">
+                <a href="https://github.com/xein-al" target="_blank" rel="noopener noreferrer" class="work-card__link">
+                  Lihat Repository
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                </a>
+              </div>
+            </div>
+            <div class="work-card__content">
+              <span class="work-card__category">Web Development</span>
+              <h3 class="work-card__title text-display">Sistem Manajemen Magang PKL</h3>
+              <p class="work-card__desc">Platform web berbasis Laravel untuk mengelola administrasi, pendataan peserta, dan operasional harian selama program magang di CV. Nusa Indo Technology.</p>
+              <div class="work-card__meta">
+                <span class="work-card__tech">Laravel · PHP · MySQL</span>
+                <time class="work-card__year" datetime="2024">2024</time>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photography 1 (placeholder) -->
+          <article class="work-card reveal" data-category="photography" tabindex="0" aria-hidden="true" style="display: none;">
+            <div class="work-card__image gradient--photo-1">
+              <div class="work-card__overlay">
+                <span class="work-card__link" style="background: var(--color-bg-base); color: var(--color-text-muted); border-color: var(--color-border); pointer-events: none;">Belum tersedia</span>
+              </div>
+            </div>
+            <div class="work-card__content">
+              <span class="work-card__category">Photography</span>
+              <h3 class="work-card__title text-display">Belum ada proyek tercatat</h3>
+              <p class="work-card__desc">Kategori ini kosong. Tambahkan seri foto pribadi atau ganti dengan kategori lain (mis. Desktop &amp; AI Tools).</p>
+              <div class="work-card__meta">
+                <span class="work-card__tech">—</span>
+                <time class="work-card__year">—</time>
+              </div>
+            </div>
+          </article>
+
+          <!-- Photography 2 (placeholder) -->
+          <article class="work-card reveal" data-category="photography" tabindex="0" aria-hidden="true" style="display: none;">
+            <div class="work-card__image gradient--photo-2">
+              <div class="work-card__overlay">
+                <span class="work-card__link" style="background: var(--color-bg-base); color: var(--color-text-muted); border-color: var(--color-border); pointer-events: none;">Belum tersedia</span>
+              </div>
+            </div>
+            <div class="work-card__content">
+              <span class="work-card__category">Photography</span>
+              <h3 class="work-card__title text-display">Seri kedua (placeholder)</h3>
+              <p class="work-card__desc">Ganti dengan proyek fotografi nyata ketika tersedia.</p>
+              <div class="work-card__meta">
+                <span class="work-card__tech">—</span>
+                <time class="work-card__year">—</time>
+              </div>
+            </div>
+          </article>
+
+          <!-- UI/UX 1: Desain Antarmuka Aplikasi Kasir Stock Aja -->
+          <article class="work-card reveal" data-category="uiux" data-case-key="stockaja" tabindex="0">
+            <div class="work-card__image gradient--uiux-1">
+              <div class="work-card__overlay">
+                <span class="work-card__link" style="background: var(--color-bg-base); color: var(--color-text-muted); border-color: var(--color-border); pointer-events: none;">Figma link privat</span>
+              </div>
+            </div>
+            <div class="work-card__content">
+              <span class="work-card__category">UI/UX Design</span>
+              <h3 class="work-card__title text-display">Desain Antarmuka Aplikasi Kasir Stock Aja</h3>
+              <p class="work-card__desc">Perancangan wireframe dan sistem antarmuka aplikasi Point-of-Sale serta pelacakan stok barang di Figma sebelum diimplementasikan ke aplikasi desktop.</p>
+              <div class="work-card__meta">
+                <span class="work-card__tech">Figma · Wireframe · Design System</span>
+                <time class="work-card__year" datetime="2024">2024</time>
+              </div>
+            </div>
+          </article>
+
+          <!-- UI/UX 2: UI Flow Dashboard Sistem Manajemen Magang -->
+          <article class="work-card reveal" data-category="uiux" data-case-key="magang-ui" tabindex="0">
+            <div class="work-card__image gradient--uiux-2">
+              <div class="work-card__overlay">
+                <span class="work-card__link" style="background: var(--color-bg-base); color: var(--color-text-muted); border-color: var(--color-border); pointer-events: none;">Figma link privat</span>
+              </div>
+            </div>
+            <div class="work-card__content">
+              <span class="work-card__category">UI/UX Design</span>
+              <h3 class="work-card__title text-display">UI Flow Dashboard Sistem Manajemen Magang</h3>
+              <p class="work-card__desc">Desain tata letak dasbor admin dan alur pengguna di Figma untuk menyederhanakan pencatatan data peserta magang.</p>
+              <div class="work-card__meta">
+                <span class="work-card__tech">Figma · Dashboard · User Flow</span>
+                <time class="work-card__year" datetime="2024">2024</time>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-state" id="empty-state" aria-live="polite">Tidak ada proyek di kategori ini.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="about__header reveal">
+          <p class="about__label">Tentang Saya</p>
+          <h2 id="about-title" class="about__title text-display">Kode yang bersih, antarmuka yang jujur</h2>
+        </header>
+
+        <div class="reveal">
+          <p class="about__text">Saya Naufal Abdillah Rafa, pengembang perangkat lunak dari kompetensi Rekayasa Perangkat Lunak di Surabaya dengan pengalaman praktik kerja lapangan sebagai Junior Programmer di CV. Nusa Indo Technology.</p>
+          <p class="about__text">Dalam bekerja, saya mengutamakan arsitektur kode yang terstruktur, efisien, dan berorientasi langsung pada pemecahan masalah operasional pengguna.</p>
+          <p class="about__text">Saat ini, saya fokus mengembangkan aplikasi web full-stack berbasis Laravel dan PHP serta mengeksplorasi integrasi alur kerja AI lokal dan antarmuka pengguna modern.</p>
+        </div>
+
+        <div class="about__stack reveal">
+          <h3 class="about__stack-title">Teknologi &amp; Alat</h3>
+          <div class="stack" role="list" aria-label="Tumpukan teknologi">
+            <span class="stack__item" role="listitem">Laravel</span>
+            <span class="stack__item" role="listitem">PHP</span>
+            <span class="stack__item" role="listitem">MySQL</span>
+            <span class="stack__item" role="listitem">JavaScript</span>
+            <span class="stack__item" role="listitem">Figma</span>
+            <span class="stack__item" role="listitem">Git</span>
+            <span class="stack__item" role="listitem">REST API</span>
+            <span class="stack__item" role="listitem">MVC Architecture</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact section" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="contact__header reveal">
+          <p class="contact__label">Kontak</p>
+          <h2 id="contact-title" class="contact__title text-display">Mari bangun sesuatu</h2>
+          <p class="contact__desc">Terbuka untuk kolaborasi, peluang full-time, atau sekadar diskusi ide. Balas email biasanya dalam 24 jam hari kerja.</p>
+        </header>
+
+        <div class="contact__links reveal">
+          <div class="contact__row">
+            <a href="mailto:gachasus13@gmail.com" class="contact__link contact__link--grow">
+              <svg class="contact__link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <div class="contact__link-text">
+                <span class="contact__link-label">Email</span>
+                <span class="contact__link-value">gachasus13@gmail.com</span>
+              </div>
+            </a>
+            <button type="button" id="copy-email" class="contact__copy-btn" aria-label="Salin alamat email" title="Salin email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+          <a href="https://github.com/xein-al" target="_blank" rel="noopener noreferrer" class="contact__link">
+            <svg class="contact__link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            <div class="contact__link-text">
+              <span class="contact__link-label">GitHub</span>
+              <span class="contact__link-value">github.com/xein-al</span>
+            </div>
+            <svg class="contact__link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+        <p class="contact__footer reveal">
+          <span class="contact__location">Surabaya, Indonesia · WIB (UTC+7)</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p class="footer__brand">Naufal Abdillah Rafa</p>
+      <p class="footer__note">Dibangun dengan ketelitian, tanpa framework berat yang tidak perlu.</p>
+      <a href="#top" class="footer__back">Kembali ke atas</a>
+    </div>
+  </footer>
+
+  <!-- Modal Case Study -->
+  <div class="modal" id="modal-case-study" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel">
+      <header class="modal__header">
+        <div>
+          <span class="modal__category"></span>
+          <h2 id="modal-title" class="modal__title"></h2>
+        </div>
+        <button type="button" class="modal__close" aria-label="Tutup detail proyek">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <div class="modal__image"></div>
+        <p class="modal__desc"></p>
+        <div class="modal__meta"></div>
+        <div class="modal__actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="toast__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span class="toast__message"></span>
+  </div>
+
+  <!-- App JS (ES Module) -->
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
