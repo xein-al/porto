@@ -124,11 +124,11 @@
     document.querySelectorAll('main .reveal:not(.reveal--visible)').forEach((el) => {
       gsap.to(el, {
         opacity: 1,
-        duration: 1.0,
+        duration: 0.9,
         ease: revealEase,
         scrollTrigger: {
           trigger: el,
-          start: 'top 88%',
+          start: 'top 96%',
           toggleClass: { targets: el, className: 'reveal--visible' },
           once: true,
         }
@@ -551,8 +551,9 @@
     initCopyEmail();
     initVisibilityPause();
 
-    // GSAP reveals (direct execution + graceful fallback if CDN unavailable)
-    if (typeof gsap !== 'undefined') {
+    // GSAP reveals (progressive enhancement + graceful fallback)
+    if (!prefersReducedMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      document.documentElement.classList.add('js-anim');
       initHeroLoadReveal();
       initScrollReveals();
     } else {

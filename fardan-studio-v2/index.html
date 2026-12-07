@@ -326,7 +326,7 @@
     <span class="toast__message"></span>
   </div>
 
-  <!-- App JS (ES Module) -->
-  <script type="module" src="scripts/app.js"></script>
+  <!-- App JS (deferred so it runs after CDN libs and works on both http:// and file://) -->
+  <script defer src="scripts/app.js"></script>
 </body>
 </html>

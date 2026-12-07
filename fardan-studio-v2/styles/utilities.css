@@ -9,7 +9,7 @@
   .text-primary { color: var(--color-text-primary); }
   .text-secondary { color: var(--color-text-secondary); }
   .text-muted { color: var(--color-text-muted); }
-  .text-accent { color: var(--color-accent-gold); }
+  .text-accent { color: var(--color-accent); }
   .text-italic { font-style: italic; }
   .font-medium { font-weight: 500; }
   .font-normal { font-weight: 400; }
@@ -21,7 +21,7 @@
 
   /* Border helpers */
   .border-subtle { border-color: var(--color-border); }
-  .border-accent { border-color: var(--color-accent-gold); }
+  .border-accent { border-color: var(--color-accent); }
 
   /* Radius helpers */
   .rounded-full { border-radius: var(--radius-full); }
@@ -47,11 +47,11 @@
   .transition-premium { transition: all var(--duration-base) var(--ease-premium); }
   .transition-fast { transition: all var(--duration-fast) var(--ease-premium); }
 
-  /* Reveal utilities (JS-controlled) */
-  .reveal { opacity: 0; }
+  /* Reveal utilities (progressive enhancement: visible by default if JS fails) */
+  .reveal { opacity: 1; }
+  .js-anim .reveal:not(.reveal--visible) { opacity: 0; }
   .reveal--visible { opacity: 1; }
   .image-reveal { overflow: hidden; }
-  .image-reveal > * { transform: scale(1.05); }
   .image-reveal--visible > * { transform: scale(1); }
 
   /* Hidden utility */
