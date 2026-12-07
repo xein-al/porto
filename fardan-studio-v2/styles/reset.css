@@ -35,7 +35,7 @@
   button { background: none; border: none; cursor: pointer; }
   ul, ol { list-style: none; padding: 0; margin: 0; }
   :focus-visible {
-    outline: 2px solid var(--color-accent-gold);
+    outline: 2px solid var(--color-accent-terra);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -45,7 +45,7 @@
     left: 50%;
     transform: translateX(-50%);
     padding: var(--space-3) var(--space-4);
-    background: var(--color-accent-gold);
+    background: var(--color-accent-terra);
     color: var(--color-bg-base);
     font-weight: 600;
     font-family: var(--font-mono);

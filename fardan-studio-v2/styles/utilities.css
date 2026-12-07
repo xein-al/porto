@@ -9,7 +9,7 @@
   .text-primary { color: var(--color-text-primary); }
   .text-secondary { color: var(--color-text-secondary); }
   .text-muted { color: var(--color-text-muted); }
-  .text-accent { color: var(--color-accent-gold); }
+  .text-accent { color: var(--color-accent-terra); }
   .text-italic { font-style: italic; }
   .font-medium { font-weight: 500; }
   .font-normal { font-weight: 400; }
@@ -21,7 +21,7 @@
 
   /* Border helpers */
   .border-subtle { border-color: var(--color-border); }
-  .border-accent { border-color: var(--color-accent-gold); }
+  .border-accent { border-color: var(--color-accent-terra); }
 
   /* Radius helpers */
   .rounded-full { border-radius: var(--radius-full); }

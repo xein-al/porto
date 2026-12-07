@@ -30,7 +30,7 @@
      LENIS SMOOTH SCROLL INIT
      ======================================== */
   function initLenis() {
-    if (prefersReducedMotion || typeof Lenis === 'undefined') return null;
+    if (prefersReducedMotion || typeof Lenis === 'undefined' || typeof gsap === 'undefined') return null;
 
     lenis = new Lenis({
       autoRaf: false,
@@ -277,6 +277,8 @@
     });
 
     function applyFilter(filter) {
+      const hasGsap = typeof gsap !== 'undefined';
+
       // Update active button
       filterContainer.querySelectorAll('.filter__btn').forEach(b => {
         b.classList.remove('filter__btn--active');
@@ -298,20 +300,31 @@
           card.style.display = '';
           card.setAttribute('aria-hidden', 'false');
           card.tabIndex = 0;
-          gsap.fromTo(card,
-            { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', delay: visibleCount * 0.06 }
-          );
+          if (hasGsap) {
+            gsap.fromTo(card,
+              { opacity: 0, y: 20 },
+              { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', delay: visibleCount * 0.06 }
+            );
+          } else {
+            card.style.opacity = '1';
+            card.style.transform = 'none';
+          }
           visibleCount++;
         } else {
-          gsap.to(card, {
-            opacity: 0, y: -10, duration: 0.25, ease: 'power2.in',
-            onComplete: () => {
-              card.style.display = 'none';
-              card.setAttribute('aria-hidden', 'true');
-              card.tabIndex = -1;
-            }
-          });
+          if (hasGsap) {
+            gsap.to(card, {
+              opacity: 0, y: -10, duration: 0.25, ease: 'power2.in',
+              onComplete: () => {
+                card.style.display = 'none';
+                card.setAttribute('aria-hidden', 'true');
+                card.tabIndex = -1;
+              }
+            });
+          } else {
+            card.style.display = 'none';
+            card.setAttribute('aria-hidden', 'true');
+            card.tabIndex = -1;
+          }
         }
       });
 
@@ -322,7 +335,7 @@
         emptyState.classList.remove('empty-state--visible');
       }
 
-      if (typeof ScrollTrigger !== 'undefined') {
+      if (hasGsap && typeof ScrollTrigger !== 'undefined') {
         setTimeout(() => ScrollTrigger.refresh(), 300);
       }
     }
@@ -537,8 +550,9 @@
      INIT ALL
      ======================================== */
   function init() {
-    // Initialize scroll
-    if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
+    // Initialize scroll — requires GSAP for raf ticker binding
+    const gsapReady = typeof gsap !== 'undefined';
+    if (!prefersReducedMotion && typeof Lenis !== 'undefined' && gsapReady) {
       initLenis();
     } else {
       initNativeSmoothScroll();
@@ -552,7 +566,7 @@
     initVisibilityPause();
 
     // GSAP reveals (direct execution + graceful fallback if CDN unavailable)
-    if (typeof gsap !== 'undefined') {
+    if (gsapReady) {
       initHeroLoadReveal();
       initScrollReveals();
     } else {
